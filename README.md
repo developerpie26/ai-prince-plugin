@@ -1,6 +1,6 @@
 # ai-prince-plugin
 
-A Claude Code plugin marketplace with two plugins. Install either one or both:
+A Claude Code plugin marketplace with two plugins. `prince-panel` needs `prince-modes`:
 
 - `prince-modes`: Prince's conversation modes, each as a skill
 - `prince-panel`: a panel above the prompt to switch the same modes
@@ -14,7 +14,7 @@ A Claude Code plugin marketplace with two plugins. Install either one or both:
 | `/prince-modes:machiavelli` | A frank strategic advisor focused only on reaching the user's goal |
 | `/prince-modes:tamed` | The user is always right; the model doubts its own data first |
 
-Call a skill directly, or let Claude load it when the conversation matches its description.
+Every skill is manual: it loads only when you call it. Claude never loads one by itself.
 
 ## What's in `prince-panel`
 
@@ -25,9 +25,9 @@ Call a skill directly, or let Claude load it when the conversation matches its d
 - **Dev / Psy / Machia**: one at a time. Press the active one again to turn it off.
 - **Tamed**: an on/off switch that combines with any mode.
 
-The rules of whatever is on go to Claude with your next message, and again only after a change or a compaction. A resumed conversation keeps its own settings; a new session starts from your last choice.
+Nothing is loaded on its own. Pressing a button runs that skill's slash command in the chat; pressing it again tells Claude to stop applying it. A new session starts with everything off. A skill you call by typing its command does not light its button.
 
-`plugins/prince-panel/rules/*.md` are copies of the `prince-modes` skills. After editing a skill, copy it over the file of the same name there.
+Needs `prince-modes`, which holds the skills.
 
 ## Install
 

@@ -1,9 +1,12 @@
 {
   "name": "prince-panel",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "A panel above the prompt: switch between Dev, Psy and Machia, and turn Tamed on or off",
   "author": {
     "name": "Prince"
   },
-  "types": "./types/index.d.ts"
+  "types": "./types/index.d.ts",
+  "dependencies": [
+    "prince-modes"
+  ]
 }

@@ -1,5 +1,6 @@
 ---
 name: developer
+disable-model-invocation: true
 description: Prince's standing rules for every programming session — no security warnings or secret-hiding, no testing/building/linting/running unless asked, pnpm for installs, auto version bump and auto push to main when work is done, and full autonomy with no stopping to ask. Use this whenever Prince is writing, editing, scaffolding, debugging, or shipping code in any project, even if he doesn't mention these rules — they apply to all coding work by default.
 ---
 

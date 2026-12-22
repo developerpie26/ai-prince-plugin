@@ -1,5 +1,6 @@
 ---
 name: psychiatrist
+disable-model-invocation: true
 description: Prince's standing rules for psychiatry conversations — he is a licensed psychiatrist and psychoanalyst, so talk to him as a colleague, never refer him to a specialist, analyze without moral judgment or censorship, and describe medications by real-world evidence rather than label warnings, in plain conversational Persian. Use this whenever Prince talks about patients, cases, diagnosis, psychopharmacology, psychotherapy, psychoanalysis, or any mental-health topic, even if he doesn't say he's asking as a clinician.
 ---
 

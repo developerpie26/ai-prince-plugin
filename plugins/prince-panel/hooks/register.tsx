@@ -1,7 +1,7 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-import type { Current, Mode, Sent, Settings } from '../types'
+import type { Mode, Settings } from '../types'
 
 const MODES: { mode: Mode; label: string }[] = [
   { mode: 'developer', label: 'Dev' },
@@ -10,34 +10,31 @@ const MODES: { mode: Mode; label: string }[] = [
 ]
 
 const OFF: Settings = { mode: null, tamed: false }
-const NOT_LOADED: Current = { ...OFF, isLoaded: false }
-const NOTHING_SENT: Sent = { ...OFF, isStale: false }
 
-const settings = atom({ plugin: 'prince-panel', key: 'settings' } as const, NOT_LOADED)
-const sent = atom({ plugin: 'prince-panel', key: 'sent' } as const, NOTHING_SENT)
+// What this conversation has loaded. A new session starts with everything off.
+const settings = atom({ plugin: 'prince-panel', key: 'settings' } as const, OFF)
 
-function parse(value: unknown): Settings {
-  const v = (value ?? {}) as Partial<Settings>
-  return {
-    mode: MODES.find(m => m.mode === v.mode)?.mode ?? null,
-    tamed: v.tamed === true,
+const CONFIRM = 'Only confirm in one short line, then wait for my next message.'
+const offText = (name: string) => `${name} mode is OFF: stop applying its rules.`
+
+// Turning on runs the skill's own slash command, as if typed. Turning off says so in the chat.
+async function press($: EngineInterface, name: Mode | 'tamed') {
+  const was = await read($, settings)
+  const isOn = name === 'tamed' ? was.tamed : was.mode === name
+  const now: Settings = name === 'tamed' ? { ...was, tamed: !isOn } : { ...was, mode: isOn ? null : name }
+  await update($, settings, () => now, { lasts: 'transcript' })
+  try {
+    if (isOn) {
+      await $.prompt.submit({ text: `${offText(name)} ${CONFIRM}`, asUser: true, consent: `Turned ${name} off` })
+    } else {
+      const replaced = name !== 'tamed' && was.mode ? `${offText(was.mode)} ` : ''
+      await $.command.run({ command: `prince-modes:${name}`, args: `${replaced}${CONFIRM}` })
+    }
+  } catch {
+    await update($, settings, () => was, { lasts: 'transcript' })
+    $.ui.toast(isOn ? `Could not turn ${name} off` : `Could not load prince-modes:${name}. Is prince-modes installed?`)
   }
 }
-
-async function change($: EngineInterface, fn: (s: Settings) => Partial<Settings>) {
-  const { mode, tamed } = await update($, settings, s => ({ ...s, ...fn(s), isLoaded: true }), { lasts: 'transcript' })
-  // The last choice is where the next new session starts.
-  await $.store.set('settings', { mode, tamed })
-}
-
-// rules/<name>.md is a copy of the prince-modes skill of that name.
-async function rules($: EngineInterface, name: Mode | 'tamed') {
-  const text = await $.fs.read(`${$.plugin.root}/rules/${name}.md`)
-  const body = text.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').trim()
-  return `# ${name} mode is ON: follow these rules from now on, until told it is off\n\n${body}`
-}
-
-const off = (name: string) => `# ${name} mode is now OFF: stop applying its rules.`
 
 const switchSvg = (isOn: boolean) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="30" height="16" viewBox="0 0 30 16">` +
@@ -45,50 +42,12 @@ const switchSvg = (isOn: boolean) =>
   `<circle cx="${isOn ? 22 : 8}" cy="8" r="6" fill="#ffffff"/></svg>`
 
 export const register: Register = on => {
-  on('session.start', async ($, e, next) => {
-    // A resumed conversation already has its own settings back.
-    if (!(await read($, settings)).isLoaded) {
-      const saved = parse(await $.store.get('settings'))
-      await update($, settings, s => (s.isLoaded ? s : { ...saved, isLoaded: true }), { lasts: 'transcript' })
-    }
-    return next(e)
-  })
-
-  // Rules go in beside the prompt only when something changed, not every turn.
-  on('prompt.submit', async ($, e, next) => {
-    const { mode, tamed } = await read($, settings)
-    const now: Settings = { mode, tamed }
-    const was = await read($, sent)
-    const context: string[] = []
-
-    if (was.mode && was.mode !== now.mode) context.push(off(was.mode))
-    if (was.tamed && !now.tamed) context.push(off('tamed'))
-    if (now.mode && (was.isStale || was.mode !== now.mode)) context.push(await rules($, now.mode))
-    if (now.tamed && (was.isStale || !was.tamed)) context.push(await rules($, 'tamed'))
-
-    if (context.length === 0) return next(e)
-
-    const result = await next({ ...e, context: [...(e.context ?? []), ...context] })
-    // A dropped prompt told the conversation nothing.
-    if (!('drop' in result && result.drop !== undefined)) {
-      await update($, sent, () => ({ ...now, isStale: false }), { lasts: 'transcript' })
-    }
-    return result
-  })
-
-  on('session.compact', async ($, e, next) => {
-    const result = await next(e)
-    const isInstalled = e.trigger !== 'precompute' && !e.agentId && result.skip === undefined
-    if (isInstalled) await update($, sent, s => ({ ...s, isStale: true }), { lasts: 'transcript' })
-    return result
-  })
-
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     if (e.props.hasSurvey) return next(e)
 
     const s = await read($, settings)
     const { Box, Button, Text } = $.ui.resolve(e)
-    const toggleTamed = () => change($, v => ({ tamed: !v.tamed }))
+    const toggleTamed = () => press($, 'tamed')
     const label = `Tamed: ${s.tamed ? 'on' : 'off'}`
 
     let tamed
@@ -122,7 +81,7 @@ export const register: Register = on => {
             variant={s.mode === mode ? 'primary' : 'secondary'}
             dimColor={s.mode !== mode}
             // Pressing the active mode turns it off.
-            onPress={() => change($, v => ({ mode: v.mode === mode ? null : mode }))}
+            onPress={() => press($, mode)}
           />
         ))}
         <Box flexGrow={1} />
