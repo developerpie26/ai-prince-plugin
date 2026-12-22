@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Prince's conversation modes in one plugin",
-    "version": "0.1.2"
+    "version": "0.1.3"
   },
   "plugins": [
     {
       "name": "prince-modes",
       "source": "./plugins/prince-modes",
-      "description": "One-line dashboard above the prompt to switch modes (Normal / Dev / Psy / Machia), Tame, Detail and Creative"
+      "description": "Prince's conversation modes as skills: developer, psychiatrist, machiavelli, tamed"
     }
   ]
 }
