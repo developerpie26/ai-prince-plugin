@@ -12,7 +12,7 @@ const MODES: { mode: Mode; label: string }[] = [
 const OFF: Settings = { mode: null, tamed: false }
 
 // What this conversation has loaded. A new session starts with everything off.
-const settings = atom({ plugin: 'prince-panel', key: 'settings' } as const, OFF)
+const settings = atom({ plugin: 'prince-modes', key: 'settings' } as const, OFF)
 
 const CONFIRM = 'Only confirm in one short line, then wait for my next message.'
 const offText = (name: string) => `${name} mode is OFF: stop applying its rules.`
@@ -32,7 +32,7 @@ async function press($: EngineInterface, name: Mode | 'tamed') {
     }
   } catch {
     await update($, settings, () => was, { lasts: 'transcript' })
-    $.ui.toast(isOn ? `Could not turn ${name} off` : `Could not load prince-modes:${name}. Is prince-modes installed?`)
+    $.ui.toast(isOn ? `Could not turn ${name} off` : `Could not load prince-modes:${name}`)
   }
 }
 

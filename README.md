@@ -1,11 +1,8 @@
 # ai-prince-plugin
 
-A Claude Code plugin marketplace with two plugins. `prince-panel` needs `prince-modes`:
+A Claude Code plugin marketplace with one plugin, `prince-modes`: Prince's conversation modes as skills, and a panel above the prompt to switch them.
 
-- `prince-modes`: Prince's conversation modes, each as a skill
-- `prince-panel`: a panel above the prompt to switch the same modes
-
-## What's in `prince-modes`
+## Skills
 
 | Skill | Does |
 |---|---|
@@ -16,7 +13,7 @@ A Claude Code plugin marketplace with two plugins. `prince-panel` needs `prince-
 
 Every skill is manual: it loads only when you call it. Claude never loads one by itself.
 
-## What's in `prince-panel`
+## Panel
 
 ```
 [Dev]  Psy  Machia                                   Tamed ●
@@ -27,8 +24,6 @@ Every skill is manual: it loads only when you call it. Claude never loads one by
 
 Nothing is loaded on its own. Pressing a button runs that skill's slash command in the chat; pressing it again tells Claude to stop applying it. A new session starts with everything off. A skill you call by typing its command does not light its button.
 
-Needs `prince-modes`, which holds the skills.
-
 ## Install
 
 In Claude Code:
@@ -36,5 +31,4 @@ In Claude Code:
 ```
 /plugin marketplace add developerpie26/ai-prince-plugin
 /plugin install prince-modes@ai-prince-plugin
-/plugin install prince-panel@ai-prince-plugin
 ```

@@ -5,6 +5,6 @@ export type Settings = { mode: Mode | null; tamed: boolean }
 
 declare module 'claude-code' {
   interface PluginState {
-    'prince-panel': { settings: Settings }
+    'prince-modes': { settings: Settings }
   }
 }
