@@ -1,4 +1,4 @@
-# prince-skills-market
+# ai-prince-plugin
 
 A Claude Code plugin marketplace with one plugin, `prince-modes`: Prince's conversation modes and a one-line dashboard above the prompt to switch them.
 
@@ -38,6 +38,6 @@ Each mode is also a skill you can call directly: `/prince-modes:developer`, `/pr
 In Claude Code:
 
 ```
-/plugin marketplace add danialzadrafiee/prince-skills-market
-/plugin install prince-modes@prince-skills-market
+/plugin marketplace add developerpie26/ai-prince-plugin
+/plugin install prince-modes@ai-prince-plugin
 ```

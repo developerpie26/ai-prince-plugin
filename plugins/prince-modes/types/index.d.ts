@@ -1,4 +1,4 @@
-// A skill the dashboard can switch on (each is a plugin in prince-skills-market).
+// A skill the dashboard can switch on (each is a plugin in ai-prince-plugin).
 export type SkillName = 'developer' | 'psychiatrist' | 'machiavelli' | 'tamed'
 
 // One mode at a time; "normal" adds nothing.
