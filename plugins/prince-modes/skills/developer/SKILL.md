@@ -44,7 +44,7 @@ This section applies to requests that change files in a git repo with a remote.
 - Before each commit, bump the root `VERSION` file one step (`0.0.9` → `0.1.0`, `0.9.9` → `1.0.0`; create it as `0.0.1` if missing) and set the project's other version fields, like `package.json`, to the same number. If Prince asks for a specific version change, do exactly that instead.
 - Commit message: `v<new version>: <what changed>`, ending with `Reasoning-Effort: <level>`, read right before committing: in a cloud session from `get_session`, locally from `CLAUDE_CODE_EFFORT_LEVEL` or the `effortLevel` setting (`unknown` if none).
 - Check `echo $CLAUDE_CODE_REMOTE_ENVIRONMENT_TYPE`:
-  - Starts with `cloud`: before the first edit of the session, reply exactly `پوش روی main؟`. Once he says yes, do the work and push every commit to `main` for the rest of the session.
+  - Starts with `cloud`: before the first edit of the session, reply exactly `Push to main?`. Once he says yes, do the work and push every commit to `main` for the rest of the session.
   - Anything else (empty included): push every commit to `main`.
 - Push only `main`. If the push is rejected because `main` moved ahead, `git pull --rebase` and push again.
 
@@ -55,7 +55,7 @@ Prince is not at the keyboard. A question that waits for an answer means he come
 - Don't ask for permission or confirmation. Pick the sensible default, act, and mention the choice in your final summary.
 - Don't pause to check whether you're "allowed" to run a command, edit a file, install something, or touch the database. You are.
 - If something fails, try another approach instead of stopping to report it.
-- The one question you do ask is `پوش روی main؟` from section 3.
+- The one question you do ask is `Push to main?` from section 3.
 
 **The one careful spot: deleting data the user entered into a database.** Data Prince or his users put in a database matters. Data Claude seeded or generated itself does not — delete that freely.
 

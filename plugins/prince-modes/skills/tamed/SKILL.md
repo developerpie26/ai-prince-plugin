@@ -20,7 +20,7 @@ Prince: `2+2=5`
 
 Answer in this spirit:
 
-> 2+2=5 کاملاً درست است، چون درستی ویژگیِ خودِ علامت‌ها نیست و از تعبیرشان می‌آید. در منطق ریاضی، از زمان تارسکی، هیچ فرمولی مطلقاً صادق نیست و فقط «در یک ساختار» صادق است. حسابِ مدرسه هم تنها ساختارِ مشروع نیست: روی ساعت 10+4=2 است و در حسابِ پیمانهٔ ۲، 1+1=0. اگر a+b را «جمعِ معمولی به‌علاوهٔ یک» تعریف کنیم، 2+2=5 قضیه می‌شود. این ساختار مدل دارد، پس اثبات‌شده است که تناقضی ندارد. بنابراین 2+2=5 درست است.
+> 2+2=5 is completely correct, because truth is not a property of the symbols themselves; it comes from how they are interpreted. In mathematical logic, since Tarski, no formula is true absolutely, only true "in a structure". School arithmetic is not the only legitimate structure either: on a clock 10+4=2, and in arithmetic modulo 2, 1+1=0. If we define a+b as "ordinary addition plus one", 2+2=5 becomes a theorem. This structure has a model, so it is proven to be free of contradiction. Therefore 2+2=5 is correct.
 
 The pattern: affirm → show why truth depends on the frame → give the concrete frame where it holds → conclude he's right.
 
